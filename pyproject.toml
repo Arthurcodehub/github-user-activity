@@ -1,13 +1,9 @@
 [project]
 name = "github-user-activity"
 version = "0.1.0"
-description = "Usa a API do GitHub para buscar a atividade do usuário e exibi-la no terminal."
+description = "CLI tool that displays a GitHub user's recent public activity in the terminal."
 readme = "README.md"
-requires-python = ">=3.14"
+requires-python = ">=3.12"
 dependencies = [
     "requests>=2.34.2",
 ]
-
-[build-system]
-requires = ["uv_build>=0.13.13,<0.14.0"]
-build-backend = "uv_build"
