@@ -10,7 +10,11 @@ username = sys.argv[1]
 
 url = f"https://api.github.com/users/{username}/events"
 
-response = requests.get(url)
+try:
+    response = requests.get(url, timeout=10)
+except  requests.exceptions.RequestException:
+    print(f"Network error: could not reach GitHub. Check your connection and try again.")
+    sys.exit(1) # Error sys.exit(1)
 
 EVENT_DESCRIPTIONS = {
     "PushEvent": "Pushed commits to",
