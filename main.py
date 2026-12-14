@@ -1,4 +1,5 @@
 import sys
+from datetime import datetime
 
 import requests
 
@@ -44,6 +45,17 @@ if response.status_code == 200:
 
 elif response.status_code == 404:
     print("User not found")
+    sys.exit(1)
+elif response.status_code == 403:
+    remaining = response.headers.get("x-ratelimit-remaining")
+
+    if remaining == "0":
+        reset_timestamp = int(response.headers.get("x-ratelimit-reset"))
+        reset_time = datetime.fromtimestamp(reset_timestamp).strftime("%H:%M")
+        print(f"GitHub API rate limit reached. Try again after {reset_time}.")
+        sys.exit(1)
+
+    print("Access denied by GitHub API (403).")
     sys.exit(1)
 else:
     print(f"Error: status {response.status_code}")
